@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Management</title>
+</head>
+<body>
+    <h1>Welcome, {{ username }}!</h1>
+    <h2>Product Management</h2>
+
+    <a href="/add_product">Add New Product</a>
+    <a href="/logout">Logout</a>
+
+    <hr>
+
+    <h3>Product List</h3>
+
+    {% if products %}
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Brand</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Category ID</th>
+            <th>Supplier ID</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for product in products %}
+        <tr>
+            <td>{{ product.Product_ID }}</td>
+            <td>{{ product.Product_Name }}</td>
+            <td>{{ product.Brand }}</td>
+            <td>{{ product.Price }}</td>
+            <td>{{ product.Stock_Quantity }}</td>
+            <td>{{ product.Description }}</td>
+            <td>{{ product.Availability_Status }}</td>
+            <td>{{ product.Category_ID }}</td>
+            <td>{{ product.Supplier_ID }}</td>
+            <td>
+                <a href="/edit_product/{{ product.Product_ID }}">Edit</a>
+
+                <form action="/delete_product/{{ product.Product_ID }}" method="POST">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% else %}
+        <p>No products found.</p>
+    {% endif %}
+</body>
+</html>
